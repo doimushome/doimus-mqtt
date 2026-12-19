@@ -1,0 +1,29 @@
+{
+  "schema": {
+    "brokerUrl": {
+      "type": "string",
+      "title": "MQTT Broker URL",
+      "required": true,
+      "placeholder": "mqtt://192.168.1.100:1883",
+      "description": "Use an mqtt:// or mqtts:// URL."
+    },
+    "username": {
+      "type": "string",
+      "title": "MQTT Username",
+      "placeholder": "Optional"
+    },
+    "password": {
+      "type": "string",
+      "title": "MQTT Password",
+      "format": "password",
+      "placeholder": "Optional"
+    },
+    "devices": {
+      "type": "string",
+      "title": "Device Configuration (JSON)",
+      "advanced": true,
+      "description": "JSON array — see the README for the format.",
+      "placeholder": "[{\"id\":\"light1\",\"name\":\"Living Room Light\",\"type\":\"light\",\"capabilities\":[\"on\",\"brightness\"],\"stateTopic\":\"living/light/state\",\"setTopic\":\"living/light/set\",\"payloadTemplate\":\"{\\\"on\\\":%on%,\\\"brightness\\\":%brightness%}\"}]"
+    }
+  }
+}

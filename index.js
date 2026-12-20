@@ -47,20 +47,20 @@ function extractValue(payload, key) {
   return isNaN(num) ? String(payload) : num;
 }
 
-function subscribe(topic, api) {
+function subscribe(topic) {
   if (!mqttClient) return;
   mqttClient.subscribe(topic, (err) => {
     if (err) log("error", `Subscribe error for ${topic}: ${err.message}`);
   });
 }
 
-function addTasmotaPowerSub(topic, entry, api) {
+function addTasmotaPowerSub(topic, entry) {
   const list = tasmotaPowerSubs.get(topic) || [];
   if (!list.some((existing) => existing.device.id === entry.device.id)) {
     list.push(entry);
     tasmotaPowerSubs.set(topic, list);
   }
-  subscribe(topic, api);
+  subscribe(topic);
 }
 
 function handleDiscoveryConfig(raw, api) {
@@ -86,14 +86,14 @@ function handleDiscoveryConfig(raw, api) {
       metadata: device.metadata,
     });
     for (const topic of discovery.stateTopics(device.tasmota)) {
-      addTasmotaPowerSub(topic, { device, tasmota: device.tasmota }, api);
+      addTasmotaPowerSub(topic, { device, tasmota: device.tasmota });
     }
     log("info", `Discovered Tasmota ${device.type}: ${device.name}`);
   }
 
   const sensorTopic = discovery.sensorTopic(info);
   tasmotaSensorSubs.set(sensorTopic, info);
-  subscribe(sensorTopic, api);
+  subscribe(sensorTopic);
   log(
     "info",
     `Tasmota ${info.deviceName}: ${devices.length} channel(s), discovering sensors on ${sensorTopic}`,
@@ -160,7 +160,7 @@ module.exports = {
     }
 
     if (discoveryEnabled) {
-      subscribe("tasmota/discovery/+/config", api);
+      subscribe("tasmota/discovery/+/config");
       log("info", "Listening for Tasmota MQTT discovery messages");
     }
 
@@ -185,7 +185,7 @@ module.exports = {
 
       if (dev.stateTopic) {
         const topic = dev.stateTopic;
-        subscribe(topic, api);
+        subscribe(topic);
         const entries = subscriptions.get(topic) || [];
         entries.push(dev);
         subscriptions.set(topic, entries);

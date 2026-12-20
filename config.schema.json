@@ -18,11 +18,17 @@
       "format": "password",
       "placeholder": "Optional"
     },
+    "discovery": {
+      "type": "boolean",
+      "title": "Auto-discover Tasmota devices",
+      "default": true,
+      "description": "Listen for Tasmota discovery messages and create devices automatically."
+    },
     "devices": {
       "type": "string",
       "title": "Device Configuration (JSON)",
       "advanced": true,
-      "description": "JSON array — see the README for the format.",
+      "description": "Optional JSON array — see the README for the format.",
       "placeholder": "[{\"id\":\"light1\",\"name\":\"Living Room Light\",\"type\":\"light\",\"capabilities\":[\"on\",\"brightness\"],\"stateTopic\":\"living/light/state\",\"setTopic\":\"living/light/set\",\"payloadTemplate\":\"{\\\"on\\\":%on%,\\\"brightness\\\":%brightness%}\"}]"
     }
   }

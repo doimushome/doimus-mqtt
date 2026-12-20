@@ -14,7 +14,26 @@ Generic MQTT bridge for any MQTT-enabled device.
 | `brokerUrl` | string | MQTT broker URL |
 | `username` | string | MQTT username (optional) |
 | `password` | string | MQTT password (optional) |
-| `devices` | JSON array | Device configuration (see below) |
+| `discovery` | boolean | Auto-discover Tasmota devices (default: true) |
+| `devices` | JSON array | Optional manual device configuration (see below) |
+
+### Tasmota auto-discovery
+
+With `discovery` enabled the plugin listens on `tasmota/discovery/+/config`
+and creates Doimus devices automatically:
+
+- Relays (`rl` 1) become **switch** devices; light channels (`rl` 2) become
+  **light** devices (dimmable lights also get a brightness control when the
+  light subtype supports it). Friendly names (`fn`) become device names.
+- Commands use the Tasmota full topic (`ft`) and prefixes (`tp`):
+  `POWER<n>` for power and `Dimmer` for brightness.
+- State is read from `tele/<topic>/STATE` and `stat/<topic>/RESULT`.
+- The first `tele/<topic>/SENSOR` message creates one additional **sensor**
+  device for the Tasmota unit with the sensor readings it publishes: power,
+  voltage, current, energy (kWh), temperature and humidity.
+- Shutter channels (`rl` 3) are not discovered and are logged as skipped.
+
+Manual `devices` entries still work alongside discovery.
 
 ### Device Configuration
 

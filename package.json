@@ -1,6 +1,6 @@
 {
   "name": "doimus-mqtt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Doimus plugin — generic MQTT bridge for any MQTT-enabled device",
   "license": "Apache-2.0",
   "main": "index.js",
@@ -9,6 +9,9 @@
   },
   "dependencies": {
     "mqtt": "^5.15.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",

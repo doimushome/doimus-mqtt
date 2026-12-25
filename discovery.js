@@ -24,14 +24,6 @@ function prefixes(payload) {
   };
 }
 
-function baseTopic(payload, prefix) {
-  const topic = String(payload?.t || "").trim();
-  if (!topic) return "";
-  return topicTemplate(payload)
-    .replace(/%prefix%/g, prefix)
-    .replace(/%topic%/g, topic);
-}
-
 function friendlyName(payload, index) {
   const fn = Array.isArray(payload?.fn) ? payload.fn : [];
   const value = fn[index];
@@ -102,27 +94,25 @@ function buildTasmotaDevices(discovery) {
   });
 }
 
-function commandTopic(tasmota, suffix) {
+// One full topic: the device's template with the prefix the field names
+// (cmnd/stat/tele) filled in, plus the message suffix.
+function topicFor(tasmota, prefix, suffix) {
   const base = tasmota.fullTopic
-    .replace(/%prefix%/g, tasmota.prefixes.cmnd)
+    .replace(/%prefix%/g, tasmota.prefixes[prefix])
     .replace(/%topic%/g, tasmota.topic);
   return base + suffix;
 }
 
+function commandTopic(tasmota, suffix) {
+  return topicFor(tasmota, "cmnd", suffix);
+}
+
 function stateTopics(tasmota) {
-  return ["stat", "tele"].map((prefix) => {
-    const base = tasmota.fullTopic
-      .replace(/%prefix%/g, prefix === "stat" ? tasmota.prefixes.stat : tasmota.prefixes.tele)
-      .replace(/%topic%/g, tasmota.topic);
-    return prefix === "stat" ? base + "RESULT" : base + "STATE";
-  });
+  return [topicFor(tasmota, "stat", "RESULT"), topicFor(tasmota, "tele", "STATE")];
 }
 
 function sensorTopic(tasmota) {
-  const base = tasmota.fullTopic
-    .replace(/%prefix%/g, tasmota.prefixes.tele)
-    .replace(/%topic%/g, tasmota.topic);
-  return base + "SENSOR";
+  return topicFor(tasmota, "tele", "SENSOR");
 }
 
 function powerKeyMatches(payload, index) {

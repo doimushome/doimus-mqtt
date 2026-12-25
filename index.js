@@ -104,13 +104,13 @@ function handleTasmotaSensor(info, state, api) {
   if (!info || !Object.keys(state).length) return;
   let device = tasmotaSensors.get(info.mac);
   if (!device) {
-    device = discovery.sensorDevice(info, state);
-    tasmotaSensors.set(info.mac, device);
+    // First SENSOR message: keep only the readings this sensor declares.
     const initial = {};
-    for (const key of device.capabilities) {
+    for (const key of discovery.SENSOR_KEYS) {
       if (state[key] !== undefined) initial[key] = state[key];
     }
-    device.state = initial;
+    device = discovery.sensorDevice(info, initial);
+    tasmotaSensors.set(info.mac, device);
     api.registerDevice({
       id: device.id,
       name: device.name,

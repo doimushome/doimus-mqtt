@@ -1,6 +1,6 @@
 {
   "name": "doimus-mqtt",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Doimus plugin — generic MQTT bridge for any MQTT-enabled device",
   "license": "Apache-2.0",
   "main": "index.js",
